@@ -1,0 +1,85 @@
+/* ============================================================
+   设计令牌 · 机械电子视觉体系
+   ------------------------------------------------------------
+   视觉隐喻：CAD 工作台、机械零件、蓝图标注
+   字体策略：正文/标题回归 Manrope + Inter（清晰易读），
+             等宽字体仅保留给极少量技术标注（图号、编号、状态）
+   ============================================================ */
+
+:root {
+  /* ---------- 层 ---------- */
+  --bg: #0a0e14;              /* 主背景：铸铁黑 */
+  --bg-deep: #060910;
+  --surface: #11171f;
+  --surface-alt: #161d28;
+  --surface-raise: #1b2330;
+
+  /* ---------- 文字 ---------- */
+  --text: #e8eef7;
+  --text-dim: #b3c0d2;
+  --muted: #7d8ca3;           /* 提亮过：原 #6d7d94 在深底上偏灰 */
+  --faint: #4e5c73;
+
+  /* ---------- 线 ---------- */
+  --line: #202a37;
+  --line-strong: #2e3c50;
+  --line-grid: rgba(94, 234, 212, 0.05);
+  --line-grid-major: rgba(94, 234, 212, 0.085);
+
+  /* ---------- 强调色 ---------- */
+  --aqua: #5eead4;
+  --aqua-dim: #2f9d90;
+  --blue: #5aa6ff;
+  --blue-dim: #2a6bb0;
+  --amber: #ffb347;
+  --amber-dim: #a86f22;
+
+  /* ---------- 效果 ---------- */
+  --glow-aqua: 0 0 22px rgba(94, 234, 212, 0.14);
+  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 48px rgba(0, 0, 0, 0.5);
+  --shadow-panel: 0 14px 38px rgba(0, 0, 0, 0.42);
+  --radius: 3px;
+  --radius-lg: 5px;
+
+  /* ---------- 字体 ---------- */
+  /* 正文与标题：回归清晰路线 */
+  --font-sans: Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-display: Manrope, Inter, "Microsoft YaHei", sans-serif;
+  /* 等宽仅用于技术标注：图号 / 分节号 / 状态字。绝不用于正文 */
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  --header-h: 68px;
+  --frame-inset: 14px;
+}
+
+/* ============================================================
+   浅色主题 · 白图纸
+   ============================================================ */
+:root[data-theme='light'] {
+  --bg: #eff2f6;
+  --bg-deep: #e5eaf1;
+  --surface: #ffffff;
+  --surface-alt: #f5f8fb;
+  --surface-raise: #ffffff;
+
+  --text: #0d1725;
+  --text-dim: #33425a;
+  --muted: #5d6d85;
+  --faint: #93a2b6;
+
+  --line: #ccd6e2;
+  --line-strong: #a9b9cd;
+  --line-grid: rgba(13, 100, 140, 0.065);
+  --line-grid-major: rgba(13, 100, 140, 0.12);
+
+  --aqua: #067c70;
+  --aqua-dim: #4aa79c;
+  --blue: #1560c4;
+  --blue-dim: #6b9fdd;
+  --amber: #b45309;
+  --amber-dim: #d98836;
+
+  --glow-aqua: 0 0 20px rgba(6, 124, 112, 0.1);
+  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 14px 34px rgba(13, 36, 62, 0.1);
+  --shadow-panel: 0 10px 28px rgba(13, 36, 62, 0.08);
+}
