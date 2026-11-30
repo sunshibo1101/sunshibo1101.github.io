@@ -42,6 +42,7 @@ let targetY = 0
 let currentX = 0
 let currentY = 0
 let rafId = 0
+const mediaBase = import.meta.env.BASE_URL
 let pulseTimer = 0
 
 const reduceMotion =
@@ -55,22 +56,25 @@ const MAX_SHIFT = 16
 const MAX_TILT = 3.5
 
 function onPointerMove(event: PointerEvent) {
-  if (reduceMotion) return
+  if (reduceMotion || event.pointerType === 'touch') return
   const el = stage.value
   if (!el) return
   const rect = el.getBoundingClientRect()
+  if (rect.bottom < 0 || rect.top > window.innerHeight) return
   const cx = rect.left + rect.width / 2
   const cy = rect.top + rect.height / 2
   const rangeX = Math.max(window.innerWidth * 0.55, 420)
   const rangeY = Math.max(window.innerHeight * 0.5, 380)
   targetX = Math.min(Math.max((event.clientX - cx) / rangeX, -1), 1)
   targetY = Math.min(Math.max((event.clientY - cy) / rangeY, -1), 1)
+  if (!rafId) rafId = requestAnimationFrame(tick)
 }
 
 /** 指针离开窗口时归位 */
 function onPointerLeave() {
   targetX = 0
   targetY = 0
+  if (!reduceMotion && !rafId) rafId = requestAnimationFrame(tick)
 }
 
 function tick() {
@@ -95,7 +99,8 @@ function tick() {
         `translate3d(${(currentX * 6).toFixed(2)}px, ${(currentY * 4).toFixed(2)}px, 0) scale(1.06)`
     }
   }
-  rafId = requestAnimationFrame(tick)
+  rafId = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.002
+    ? requestAnimationFrame(tick) : 0
 }
 
 function play() {
@@ -136,7 +141,8 @@ function onActivate() {
 onMounted(() => {
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('pointerleave', onPointerLeave, { passive: true })
-  rafId = requestAnimationFrame(tick)
+  rafId = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.002
+    ? requestAnimationFrame(tick) : 0
 })
 
 onUnmounted(() => {
@@ -169,19 +175,19 @@ onUnmounted(() => {
         <video
           ref="video"
           class="avatar-video"
-          poster="/media/avatar-poster.jpg"
+          :poster="mediaBase + 'media/avatar-poster.jpg'"
           muted
           loop
           playsinline
           preload="metadata"
         >
-          <source src="/media/avatar-loop.mp4" type="video/mp4" />
+          <source :src="mediaBase + 'media/avatar-loop.mp4'" type="video/mp4" />
         </video>
         <!-- 静态图叠层：视频未播放时可见，播放时淡出 -->
         <img
           ref="poster"
           class="avatar-poster"
-          src="/media/avatar-poster.jpg"
+          :src="mediaBase + 'media/avatar-poster.jpg'"
           alt=""
           aria-hidden="true"
         />

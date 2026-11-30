@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ============================================================
    基础
@@ -761,4 +760,19 @@ footer{
 /* 交互回归 Hero 专属：正文不响应点击，仅保留头部的稳定电流与扩散光波。 */
 .page-current{display:none!important}
 .hero-current path{stroke-width:3;stroke-dasharray:10 250;stroke-dashoffset:260;filter:drop-shadow(0 0 6px rgba(94,234,212,.95))}.hero-current path:nth-child(even){stroke-width:3;filter:drop-shadow(0 0 6px rgba(94,234,212,.95))}
-.hero.is-wave .hero-current path{animation:current-run 1.45s cubic-bezier(.2,.74,.28,1) forwards}.hero.is-wave .hero-current path:nth-child(2){animation-delay:.12s;stroke:#75c7ff}.hero.is-wave .hero-current path:nth-child(3){animation-delay:.22s}.hero.is-wave .hero-current path:nth-child(4){animation-delay:.3s;stroke:#75c7ff}
+.hero.is-wave .hero-current path{animation:current-run 1.45s cubic-bezier(.2,.74,.28,1) forwards}.hero.is-wave .hero-current path:nth-child(2){animation-delay:.12s;stroke:#75c7ff}.hero.is-wave .hero-current path:nth-child(3){animation-delay:.22s}.hero.is-wave .hero-current path:nth-child(4){animation-delay:.3s;stroke:#75c7ff}/* Preserve the original hero and break the headline at its natural pause. */
+body{overflow-x:clip}
+.hero-content{container-type:inline-size;min-width:0}
+.hero h1{font-size:clamp(2rem,12.1cqw,3.75rem);line-height:1.18;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.hero-aside dt{color:var(--muted);font-size:.74rem}
+@media(max-width:650px){
+  .hero{padding-top:2.2rem;row-gap:1rem}
+  .hero-content{padding-top:0}
+  .hero h1{font-size:clamp(2rem,8.3vw,2.8rem)}
+  .hero .hero-intro{font-size:1rem;line-height:1.75}
+  .hero .hero-actions{display:flex;flex-direction:row;gap:.5rem;flex-wrap:wrap}
+  .hero .hero-actions a{width:auto;padding:.65rem .9rem}
+  .hero > .avatar-wrap{margin-top:.5rem}
+  .hero .avatar-stage{width:min(67vw,300px)}
+}

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { about, achievements, footerText, profile, projects, proofPoints, sections, skillGroups, socialLinks, throughline, timeline } from './config/portfolio'
+import { about, achievements, footerText, profile, proofPoints, sections, skillGroups, socialLinks, throughline, timeline } from './config/portfolio'
 import SectionHeading from './components/SectionHeading.vue'
 import AvatarStage from './components/AvatarStage.vue'
-import ProjectCard from './components/ProjectCard.vue'
+import ProjectArchive from './components/ProjectArchive.vue'
 import Timeline from './components/Timeline.vue'
 import SkillsGrid from './components/SkillsGrid.vue'
 import AchievementList from './components/AchievementList.vue'
@@ -185,7 +185,7 @@ onUnmounted(() => {
   <header class="site-header">
     <a href="#top" class="brand" aria-label="回到首页">
       <span class="brand-mark">S</span>
-      <span>{{ profile.nameEn }}<small>INDUSTRIAL SYSTEMS</small></span>
+      <span>孙士博 · {{ profile.nameEn }}<small>INDUSTRIAL SYSTEMS</small></span>
     </a>
     <button class="menu-toggle" :aria-expanded="menuOpen" aria-label="切换导航菜单" @click="menuOpen = !menuOpen"><span></span><span></span></button>
     <nav class="site-nav" :class="{ open: menuOpen }" aria-label="页面导航">
@@ -247,11 +247,11 @@ onUnmounted(() => {
 
       <div class="hero-content" data-reveal>
         <p class="eyebrow">{{ profile.role }}</p>
-        <h1>{{ profile.headline }}</h1>
+        <h1><span v-for="line in profile.headline.match(/[^，。]+[，。]?/g)" :key="line">{{ line }}</span></h1>
         <p class="hero-intro">{{ profile.intro }}</p>
         <div class="hero-actions">
-          <a class="button primary" :href="profile.resumeUrl" target="_blank" rel="noreferrer">下载 PDF 简历 <span>↓</span></a>
-          <a class="button secondary" href="#projects">查看精选案例 <span>↘</span></a>
+          <a class="button primary" :href="profile.resumeUrl">查看网页版简历</a>
+          <a class="button secondary" href="#projects">浏览项目作品 <span>↘</span></a>
         </div>
         <p class="availability"><i></i>{{ profile.availability }}</p>
       </div>
@@ -262,10 +262,10 @@ onUnmounted(() => {
       <aside class="hero-aside" data-reveal>
         <p class="eyebrow">SYSTEM PROFILE</p>
         <dl>
-          <div><dt>Base</dt><dd>{{ profile.location }}</dd></div>
-          <div><dt>Focus</dt><dd>Industrial Systems</dd></div>
-          <div><dt>Approach</dt><dd>Evidence · Constraints · Delivery</dd></div>
-          <div><dt>Discipline</dt><dd>OR · Manufacturing · Data</dd></div>
+          <div><dt>姓名 / Name</dt><dd>孙士博 · Sun Shibo</dd></div>
+          <div><dt>方向 / Focus</dt><dd>智能制造 · 工业数字化</dd></div>
+          <div><dt>教育 / Education</dt><dd>香港大学 · IELM 硕士在读</dd></div>
+          <div><dt>意向 / Location</dt><dd>深圳 · 全职实习</dd></div>
         </dl>
       </aside>
     </section>
@@ -286,13 +286,13 @@ onUnmounted(() => {
         <Timeline :items="timeline" />
       </section>
 
-      <section v-else-if="section.key === 'projects'" id="projects" class="content-section projects-section">
-        <SectionHeading eyebrow="SELECTED CASES // SEC-03" title="从问题、方法到可验证的成果。" description="优先展示能说明方法、边界与个人贡献的案例。" />
-        <div class="project-grid"><ProjectCard v-for="(project, index) in projects" :key="project.title" :project="project" :index="index" /></div>
+      <section v-else-if="section.key === 'projects'" id="projects" tabindex="-1" class="content-section projects-section">
+        <SectionHeading eyebrow="SELECTED CASES // SEC-03" title="项目作品" description="AI 课程学习系统、数据建模竞赛、供应链优化与数字孪生。" />
+        <ProjectArchive />
       </section>
 
       <section v-else-if="section.key === 'skills'" id="skills" class="content-section">
-        <SectionHeading eyebrow="METHODS & TOOLS // SEC-04" title="工具服务于问题，而不是替代判断。" description="上排为已在实际项目中验证的能力，下排为硕士阶段重点构建的能力。" />
+        <SectionHeading eyebrow="METHODS & TOOLS // SEC-04" title="工具服务于问题，而不是替代判断。" description="工程实践、课程项目和开源贡献中使用的方法与工具。" />
         <SkillsGrid :groups="skillGroups" />
       </section>
 
@@ -304,7 +304,7 @@ onUnmounted(() => {
       <section v-else-if="section.key === 'contact'" id="contact" class="content-section contact-section" data-reveal>
         <p class="eyebrow">OPEN TO CONVERSATION // SEC-06</p><h2>让我们从一个真实的系统问题开始。</h2>
         <p>欢迎联系我交流智能制造、工业数字化、运筹优化与数据驱动运营相关机会。</p>
-        <a class="contact-email" :href="`mailto:${profile.email.replace('【REPLACE_ME】', '')}`">{{ profile.email }}</a>
+        <a class="contact-email" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
         <div class="social-links"><a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">{{ link.label }} <span>↗</span></a></div>
       </section>
     </template>
