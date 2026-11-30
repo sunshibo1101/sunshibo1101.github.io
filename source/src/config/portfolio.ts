@@ -1,11 +1,10 @@
 import type { Project, TimelineItem, SkillGroup, Achievement } from '../types/portfolio'
 
 export const profile = {
-  headline:'把复杂系统拆开，再按约束装回去。', role:'Industrial Engineering · Intelligent Manufacturing · Operations Research',
   resumeUrl:import.meta.env.BASE_URL + 'resume.html', location:'香港 / 深圳',
   name: '孙士博', nameEn: 'Sun Shibo', email: 'sunshibo1456@163.com',
   github: 'https://github.com/sunshibo1101', availability: '深圳实习 · 2026 年 12 月 23 日可到岗',
-  intro: '香港大学工业工程与物流管理硕士在读，有近四年工程设计与交付经验。目前关注智能制造、工业数字化与供应链中的 AI 应用。',
+  intro: '香港大学工业工程与物流管理硕士在读，有近四年工程交付经验。',
 }
 export const projects: Project[] = [
   {
@@ -94,30 +93,19 @@ export const timeline: TimelineItem[] = [
     period: '2026.08 — 至今', sortOrder: 202608, category: '教育',
     title: '工业工程与物流管理硕士', organization: '香港大学 · 数据与系统工程系',
     description: ['主修运筹学、高级数字孪生技术、高级计算方法和供应链管理。研究方向为大模型驱动的需求预测与补货，预计 2027 年 7 月完成学业。'],
-    branches: [
-      { label: 'AI 项目', title: 'Course Tutor · 本地 AI 学习系统', description: '独立定义产品与技术选型；以确定性路由、角色模块和程序化引用校验组织能力，已开源并经多位同学试用。' },
-      { label: '课程', title: '运筹优化、数字孪生与供应链', description: '把课堂方法与生产运营、智能制造中的真实系统问题连接起来。' },
-    ],
+    summary: '研究需求预测与智能补货。',
   },
   {
     period: '2022.07 — 2026.04', sortOrder: 202207, category: '工作',
     title: '结构设计师', organization: '成都市建筑设计研究院',
     description: ['在一线工程交付中完成方案比选、建模计算、校核与跨专业协同，逐渐将关注点从单一构件转向系统约束与资源协同。'],
-    branches: [
-      { label: '项目', title: '未来城 126 亩', description: '参与从设计到竣工验收全过程，负责 4 个子项的结构设计与图纸产出，项目获 GHAD 环球人居大奖。' },
-      { label: '专利', title: '不同建筑主体间的连接组件', description: '参与实用新型专利 ZL 2023 2 1176839.1 研发，面向不同建筑主体间的结构连接问题。' },
-      { label: '方法', title: '方案比选与计算验证', description: '在需求、规范与多专业接口等约束下进行参数调整、问题定位和方案优化。' },
-    ],
+    summary: '负责结构设计、计算校核与跨专业交付。',
   },
   {
     period: '2018.08 — 2022.07', sortOrder: 201808, category: '教育',
     title: '土木工程学士', organization: '东南大学',
     description: ['力学与结构设计训练奠定工程建模基础；本科阶段开始通过科研、竞赛与实验，将计算、验证和优化串成完整的方法链。'],
-    branches: [
-      { label: '科研', title: '实时混合模拟不确定性分析及补偿', description: '参与文献分析、实验设计、参数优化、数据分析与传递函数建模；成果形成发明专利 ZL 2020 1 0333037.1。' },
-      { label: '获奖', title: '结构创新竞赛', description: '连续三年参赛，累计一等奖 1 项、优秀奖 2 项。' },
-      { label: '基础', title: 'GPA 3.31 / 4.0', description: '主修力学和结构设计方向，形成严谨的工程分析习惯。' },
-    ],
+    summary: '主修力学与结构设计，参与实时混合模拟研究。',
   },
 ]
 export const skillGroups: SkillGroup[] = [
@@ -145,46 +133,19 @@ export const caseMetrics: Record<string, [string, string][]> = {
 }
 
 export const sections: {key:string;label:string;enabled:boolean}[] = [
-  { key: 'about', label: '关于我', enabled: true },
-  { key: 'evidence', label: '核心证据', enabled: true },
-  { key: 'experience', label: '经历轨迹', enabled: true },
   { key: 'projects', label: '项目作品', enabled: true },
+  { key: 'experience', label: '教育与工作', enabled: true },
   { key: 'skills', label: '方法与工具', enabled: true },
   { key: 'achievements', label: '荣誉资质', enabled: true },
   { key: 'contact', label: '联系', enabled: true },
 ]
 
-export const proofPoints = [
-  { value: '近 4', label: '年工程交付实践', note: '独立负责多子项结构设计与出图' },
-  { value: '2', label: '项已授权专利', note: '发明 + 实用新型，均已公开授权' },
-  { value: 'HKU', label: 'IELM 硕士在读', note: '数据与系统工程系 · 2027 届' },
+export const featuredLinks = [
+  { id: 'traffic', label: 'Kaggle 交通预测', note: '团队第 178 名' },
+  { id: 'penguin', label: '亚太数学建模', note: '企鹅声学研究' },
+  { id: 'tutor', label: 'Course Tutor', note: '独立开发 · 开源' },
+  { id: 'orbital', label: '月明泉 · 轨道归航', note: '课程项目 A+' },
 ]
-
-export const about = {
-  label: 'CAREER THESIS',
-  title: '训练对象在变，方法在收敛。',
-  paragraphs: [
-    '结构工程训练我的是：任何方案都活在约束里 —— 规范、荷载、工期、造价、专业接口，一个都绕不开。所以我的习惯不是先想"最好的方案"，而是先把可行域画清楚，再在里面找最优解。',
-    '现在把同一套思路用在工业系统上：变量从构件截面变成产能、库存与排程，目标函数从安全与经济性变成效率与交付。工具在换，但"定义问题 — 建立约束 — 验证方案"这条链条没变 —— 而这正是运筹优化在教我的事。',
-  ],
-  strengths: ['约束下的方案比选', '建模与计算验证', '复杂问题拆解', '跨专业协同交付'],
-}
-
-/**
- * 时间线：一条主线 —— 东南大学 → 成都市院 → 香港大学
- * ------------------------------------------------------------
- * 设计逻辑：主轴是"我一直在做同一件事"（在约束下把系统做出来），
- * 每一站下方的条目是这条主线上的能力积累，不是互不相干的经历罗列。
- * sortOrder 从大到小自动排序；category 用于右侧标签。
- */
-
-/** 主线三站：用于顶部一句话概括 */
-export const throughline = {
-  label: 'THROUGHLINE',
-  title: '一条主线：把复杂系统拆开，再按约束装回去。',
-  description: '从结构构件到工程项目，再到工业系统与运筹优化 —— 训练对象在变，方法在收敛。',
-}
-
 
 export const socialLinks = [{label:'网页版简历',url:profile.resumeUrl},{label:'求职邮箱',url:'mailto:'+profile.email}]
 export const footerText = '© 2026 Sun Shibo'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { about, achievements, footerText, profile, proofPoints, sections, skillGroups, socialLinks, throughline, timeline } from './config/portfolio'
+import { achievements, featuredLinks, footerText, profile, sections, skillGroups, socialLinks, timeline } from './config/portfolio'
 import SectionHeading from './components/SectionHeading.vue'
 import AvatarStage from './components/AvatarStage.vue'
 import ProjectArchive from './components/ProjectArchive.vue'
@@ -245,64 +245,50 @@ onUnmounted(() => {
       <span class="current-flash current-flash-a" aria-hidden="true"></span>
       <span class="current-flash current-flash-b" aria-hidden="true"></span>
 
-      <div class="hero-content" data-reveal>
-        <p class="eyebrow">{{ profile.role }}</p>
-        <h1><span v-for="line in profile.headline.match(/[^，。]+[，。]?/g)" :key="line">{{ line }}</span></h1>
+      <div id="about" class="hero-content" data-reveal>
+        <p class="eyebrow">Industrial Engineering</p>
+        <h1>{{ profile.name }}</h1>
         <p class="hero-intro">{{ profile.intro }}</p>
         <div class="hero-actions">
-          <a class="button primary" :href="profile.resumeUrl">查看网页版简历</a>
-          <a class="button secondary" href="#projects">浏览项目作品 <span>↘</span></a>
+          <a class="button primary" href="#projects">浏览项目作品</a>
+          <a class="button secondary" :href="profile.resumeUrl">网页版简历</a>
         </div>
         <p class="availability"><i></i>{{ profile.availability }}</p>
       </div>
 
-      <!-- 角色：占据文字与规格面板之间的空白区 -->
       <AvatarStage @hover="onAvatarHover" @pulse="onAvatarPulse" />
 
-      <aside class="hero-aside" data-reveal>
-        <p class="eyebrow">SYSTEM PROFILE</p>
-        <dl>
-          <div><dt>姓名 / Name</dt><dd>孙士博 · Sun Shibo</dd></div>
-          <div><dt>方向 / Focus</dt><dd>智能制造 · 工业数字化</dd></div>
-          <div><dt>教育 / Education</dt><dd>香港大学 · IELM 硕士在读</dd></div>
-          <div><dt>意向 / Location</dt><dd>深圳 · 全职实习</dd></div>
-        </dl>
-      </aside>
+      <nav id="evidence" class="hero-picks" aria-label="近期项目" data-reveal>
+        <h2>近期项目</h2>
+        <a v-for="item in featuredLinks" :key="item.id" :href="'#work-' + item.id">
+          <strong>{{ item.label }}</strong><small>{{ item.note }}</small>
+        </a>
+      </nav>
     </section>
 
     <template v-for="section in enabledSections" :key="section.key">
-      <section v-if="section.key === 'about'" id="about" class="content-section about-section">
-        <div class="about-copy"><SectionHeading :eyebrow="about.label" :title="about.title" /><p v-for="paragraph in about.paragraphs" :key="paragraph" data-reveal>{{ paragraph }}</p></div>
-        <ul class="strength-list" data-reveal><li v-for="(strength, index) in about.strengths" :key="strength"><span>0{{ index + 1 }}</span>{{ strength }}</li></ul>
-      </section>
-
-      <section v-else-if="section.key === 'evidence'" id="evidence" class="content-section evidence-section">
-        <SectionHeading eyebrow="AT A GLANCE // SEC-01" title="可被追溯的实践证据。" description="以工程交付、研究训练与正式成果支撑职业转向。" />
-        <div class="proof-grid"><article v-for="point in proofPoints" :key="point.label" class="proof-card" data-reveal><strong>{{ point.value }}</strong><h3>{{ point.label }}</h3><p>{{ point.note }}</p></article></div>
-      </section>
-
-      <section v-else-if="section.key === 'experience'" id="experience" class="content-section">
-        <SectionHeading eyebrow="CAREER TRAJECTORY // SEC-02" :title="throughline.title" :description="throughline.description" />
-        <Timeline :items="timeline" />
-      </section>
-
-      <section v-else-if="section.key === 'projects'" id="projects" tabindex="-1" class="content-section projects-section">
-        <SectionHeading eyebrow="SELECTED CASES // SEC-03" title="项目作品" description="AI 课程学习系统、数据建模竞赛、供应链优化与数字孪生。" />
+      <section v-if="section.key === 'projects'" id="projects" tabindex="-1" class="content-section projects-section">
+        <SectionHeading eyebrow="PROJECT ARCHIVE" title="项目作品" />
         <ProjectArchive />
       </section>
 
+      <section v-else-if="section.key === 'experience'" id="experience" class="content-section experience-section">
+        <SectionHeading eyebrow="EXPERIENCE" title="教育与工作" />
+        <Timeline :items="timeline" />
+      </section>
+
       <section v-else-if="section.key === 'skills'" id="skills" class="content-section">
-        <SectionHeading eyebrow="METHODS & TOOLS // SEC-04" title="工具服务于问题，而不是替代判断。" description="工程实践、课程项目和开源贡献中使用的方法与工具。" />
+        <SectionHeading eyebrow="METHODS & TOOLS" title="方法与工具" />
         <SkillsGrid :groups="skillGroups" />
       </section>
 
       <section v-else-if="section.key === 'achievements'" id="achievements" class="content-section">
-        <SectionHeading eyebrow="RECOGNITION // SEC-05" title="荣誉、专利与专业资质。" description="可核验的第三方背书，含专利号与颁发机构。" />
+        <SectionHeading eyebrow="RECOGNITION" title="荣誉与资质" />
         <AchievementList :items="achievements" />
       </section>
 
       <section v-else-if="section.key === 'contact'" id="contact" class="content-section contact-section" data-reveal>
-        <p class="eyebrow">OPEN TO CONVERSATION // SEC-06</p><h2>让我们从一个真实的系统问题开始。</h2>
+        <p class="eyebrow">CONTACT</p><h2>联系孙士博</h2>
         <p>欢迎联系我交流智能制造、工业数字化、运筹优化与数据驱动运营相关机会。</p>
         <a class="contact-email" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
         <div class="social-links"><a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">{{ link.label }} <span>↗</span></a></div>
