@@ -66,7 +66,8 @@ onUnmounted(() => {
           <div>
             <p class="eyebrow">Orbital Homecoming</p>
             <h3>{{ p.title }}</h3>
-            <p>{{ p.subtitle }}。我负责场景搭建、任务整合与最终战斗。</p>
+            <p>{{ p.role }}</p>
+            <p>{{ p.description }}</p>
             <b>观看 24 秒实机片段 →</b>
           </div>
         </a>

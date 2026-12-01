@@ -7,6 +7,7 @@ export const profile = {
   intro: '香港大学工业工程与物流管理硕士在读，有近四年工程交付经验。',
 }
 export const trafficStanding = '约前 22%'
+const orbitalResult = '团队获 A+'
 const researchFocus = '大模型在需求预测与补货中的应用'
 export const projects: Project[] = [
   {
@@ -25,9 +26,16 @@ export const projects: Project[] = [
     highlights:['参与实验设计、数据分析、参数优化与补偿方法验证。','参与发明专利《一种基于频域评价指标的实时混合模拟自适应拟补偿方法》，授权号 ZL 2020 1 0333037.1。'],tags:['实验设计','传递函数','发明专利'],
   },
   {
-    id:'orbital', title:'月明泉 · 轨道归航', subtitle:'香港大学数字孪生课程团队游戏', category:'数字孪生与工程', role:'场景搭建 · 任务整合 · 终战实现', date:'2026.11',
-    description:'以香港大学月明泉为起点的科幻冒险游戏。玩家从校园庭院进入空间站，完成救援任务，并挑战 Morgan。',
-    highlights:['我搭建游戏场景，将交互、任务和战斗串成可玩的流程，并实现 Morgan 终战。','团队交付了 Windows 可玩版本，完成现场展示。','任课老师在展示后肯定了团队的完成度，并追问终战大量粒子特效下的流畅性。'], tags:['团结引擎','交互设计','游戏开发'],
+    id: 'orbital', title: '月明泉 · 轨道归航', subtitle: '香港大学数字孪生课程团队游戏', category: '数字孪生与工程',
+    role: '队长 · 场景搭建、玩法整合与终战设计', date: '2026.11',
+    description: `玩家从港大月明泉出发，前往空间站救援同伴，再搭乘火箭返航。我带队完成了可从头玩到结尾的 Windows 版本，${orbitalResult}。`,
+    highlights: [
+      '场景搭建：我用月明泉模型原有的阶梯连接庭院和发射平台，再利用空间站素材中的房间与走廊，布置供电、救援和撤离任务。',
+      '团队整合：我把队友完成的交互、界面和音效接入同一套任务流程，让玩家从庭院起飞、取回能量水晶，一直玩到返航后的重聚与烟花。',
+      '终战设计：我设计了“假通关”转折，让 Morgan 击碎胜利画面登场，并实现粒子光束、陨石和侧翼黑洞三种攻击。',
+      '现场展示：任课老师肯定了游戏的完成度，并就终战中大量粒子特效同时出现时的运行流畅性提问。',
+    ],
+    tags: ['团结引擎', '关卡设计', '游戏开发'],
   },
 ]
 export const timeline: TimelineItem[] = [
@@ -80,7 +88,7 @@ export const sections: {key:string;label:string;enabled:boolean}[] = [
 export const featuredLinks = [
   { id: 'traffic', label: 'Kaggle 交通预测', note: '排名前 22%' },
   { id: 'tutor', label: 'Course Tutor', note: '独立开发 · 开源' },
-  { id: 'orbital', label: '月明泉 · 轨道归航', note: '港大课程游戏' },
+  { id: 'orbital', label: '月明泉 · 轨道归航', note: `队长 · ${orbitalResult}` },
   { id: 'hybrid', label: '实时混合模拟', note: '发明专利 · 共同发明人' },
 ]
 
