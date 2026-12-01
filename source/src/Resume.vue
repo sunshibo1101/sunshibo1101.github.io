@@ -7,7 +7,7 @@ function printResume() { window.print() }
 </script>
 <template>
   <div class="resume">
-    <header class="resume-nav"><a :href="base">返回作品集</a><button @click="printResume">打印简历</button></header>
+    <header class="resume-nav"><a :href="base">返回个人主页</a><button @click="printResume">打印简历</button></header>
     <main class="resume-sheet">
       <header class="resume-head"><div><p class="resume-kicker">求职简历 / Résumé</p><h1>孙士博 <em>Sun Shibo</em></h1>
         <p>香港大学 · 工业工程与物流管理硕士在读</p><p class="cv-availability"><span v-for="part in profile.availability.split(' · ')" :key="part">{{ part }}</span></p><a :href="'mailto:' + profile.email">{{ profile.email }}</a></div>
