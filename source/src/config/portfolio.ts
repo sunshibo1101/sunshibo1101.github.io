@@ -6,7 +6,6 @@ export const profile = {
   github: 'https://github.com/sunshibo1101', availability: '深圳实习 · 2026 年 12 月 23 日可到岗',
   intro: '香港大学工业工程与物流管理硕士在读，有近四年工程交付经验。',
 }
-// Public projects come from the current CV’s project experience section.
 export const trafficStanding = '约前 22%'
 const researchFocus = '大模型在需求预测与补货中的应用'
 export const projects: Project[] = [
@@ -24,6 +23,11 @@ export const projects: Project[] = [
     id:'hybrid',title:'实时混合模拟的误差补偿',subtitle:'东南大学本科科研',category:'工程研究',role:'研究参与者 · 共同发明人',date:'2019.09 — 2021.09',
     description:'研究作动器时滞与幅值不确定性，通过实验优化补偿参数，并用传递函数分析系统的动态特性。',
     highlights:['参与实验设计、数据分析、参数优化与补偿方法验证。','参与发明专利《一种基于频域评价指标的实时混合模拟自适应拟补偿方法》，授权号 ZL 2020 1 0333037.1。'],tags:['实验设计','传递函数','发明专利'],
+  },
+  {
+    id:'orbital', title:'月明泉 · 轨道归航', subtitle:'香港大学数字孪生课程团队游戏', category:'数字孪生与工程', role:'场景搭建 · 任务整合 · 终战实现', date:'2026.11',
+    description:'以香港大学月明泉为起点的科幻冒险游戏。玩家从校园庭院进入空间站，完成救援任务，并挑战 Morgan。',
+    highlights:['我搭建游戏场景，将交互、任务和战斗串成可玩的流程，并实现 Morgan 终战。','团队交付了 Windows 可玩版本，完成现场展示。','任课老师在展示后肯定了团队的完成度，并追问终战大量粒子特效下的流畅性。'], tags:['团结引擎','交互设计','游戏开发'],
   },
 ]
 export const timeline: TimelineItem[] = [
@@ -76,6 +80,7 @@ export const sections: {key:string;label:string;enabled:boolean}[] = [
 export const featuredLinks = [
   { id: 'traffic', label: 'Kaggle 交通预测', note: '排名前 22%' },
   { id: 'tutor', label: 'Course Tutor', note: '独立开发 · 开源' },
+  { id: 'orbital', label: '月明泉 · 轨道归航', note: '港大课程游戏' },
   { id: 'hybrid', label: '实时混合模拟', note: '发明专利 · 共同发明人' },
 ]
 

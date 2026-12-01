@@ -276,6 +276,7 @@ button{font:inherit;color:inherit}
   color:var(--aqua);text-transform:uppercase;
 }
 .eyebrow::before{content:"";width:16px;height:1px;background:currentColor;opacity:.7;flex:none}
+.degree-name{line-height:1.5;text-wrap:balance}
 
 .hero h1{
   max-width:100%;margin:1.3rem 0 1.4rem;

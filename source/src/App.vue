@@ -246,7 +246,7 @@ onUnmounted(() => {
       <span class="current-flash current-flash-b" aria-hidden="true"></span>
 
       <div id="about" class="hero-content" data-reveal>
-        <p class="eyebrow">Industrial Engineering</p>
+        <p class="eyebrow"><span class="degree-name">Industrial Engineering and Logistics Management</span></p>
         <h1>{{ profile.name }}</h1>
         <p class="hero-intro">{{ profile.intro }}</p>
         <div class="hero-actions">
