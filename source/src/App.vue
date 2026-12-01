@@ -258,8 +258,8 @@ onUnmounted(() => {
 
       <AvatarStage @hover="onAvatarHover" @pulse="onAvatarPulse" />
 
-      <nav id="evidence" class="hero-picks" aria-label="近期项目" data-reveal>
-        <h2>近期项目</h2>
+      <nav id="evidence" class="hero-picks" aria-label="代表项目" data-reveal>
+        <h2>代表项目</h2>
         <a v-for="item in featuredLinks" :key="item.id" :href="'#work-' + item.id">
           <strong>{{ item.label }}</strong><small>{{ item.note }}</small>
         </a>

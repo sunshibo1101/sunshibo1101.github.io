@@ -8,13 +8,6 @@ body.modal-open{overflow:hidden}
   & .project-meta,& .project-end,& .subtitle,& .case-meta,& figcaption{color:var(--text-dim)}
   & .project-copy p{margin:0}
   & .project-copy .description{margin:.65rem 0}
-  & .game-feature{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;color:var(--text);text-decoration:none;box-shadow:var(--shadow-panel)}
-  & .game-feature:hover{border-color:var(--aqua)}
-  & .game-feature img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-  & .game-feature div{padding:clamp(1.2rem,3vw,3rem)}
-  & .game-feature h3{font-size:clamp(1.5rem,3vw,2.6rem);margin:.65rem 0}
-  & .game-feature p:not(.eyebrow){color:var(--text-dim);line-height:1.8}
-  & .game-feature b{color:var(--aqua);font-size:.92rem}
   & .archive-card a{color:inherit;text-decoration:none}
   & .case video{display:block}
   & dialog{overscroll-behavior:contain}
@@ -26,7 +19,9 @@ body.modal-open{overflow:hidden}
 .card-art{height:clamp(156px,13vw,190px);position:relative;overflow:hidden;padding:1.1rem 1.35rem;isolation:isolate}.card-art small,.art-note,.art-foot{position:relative;z-index:1;font-size:.78rem;font-weight:550;letter-spacing:.025em}.traffic{background:#143942;color:#ebf6eb}.rank{font:italic 4.1rem/1.15 var(--serif);letter-spacing:-.08em;color:#ddf69d}.rank span{font:500 .98rem var(--sans);margin-left:.45rem}.road{position:absolute;width:85%;height:180%;right:-48%;top:-50%;transform:rotate(38deg);border:1px solid #c6ecb85e;border-radius:40%}.road i{position:absolute;inset:0 8%;border-left:2px solid #a2c8bc7a;border-radius:40%}.road i:nth-child(2){inset:0 18%}.road i:nth-child(3){inset:0 28%}.road i:nth-child(4){inset:0 38%}
 .tutor{background-color:#dce5ed;background-image:radial-gradient(#97a9b6 1px,transparent 1px);background-size:9px 9px}.doc-sheet{background:#f9fcfd;border:1px solid #8c9fae;box-shadow:0 5px 10px #283f4d22;position:absolute;top:13%;right:12%;width:58%;height:100%;padding:.85rem 1.1rem;transform:rotate(5deg);color:#173950;border-radius:4px}.doc-sheet.back{transform:rotate(-9deg);right:21%;background:#bacbd8;top:15%}.doc-sheet b{font:bold 1.15rem Georgia}.doc-sheet em{display:block;height:3px;width:86%;background:#c5d3db;margin:8px 0}.doc-sheet em:nth-of-type(2){width:62%}.doc-sheet strong{font-size:.76rem;background:#d9eaa9;padding:2px 5px}.art-foot{position:absolute;bottom:.65rem;left:.8rem;background:#eaf0f4;color:#294552;border-radius:4px;padding:.12rem .45rem}
 dialog{max-width:calc(100% - 1.4rem);width:700px;max-height:88dvh;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 30px 100px #0005}dialog::backdrop{background:#051523b8}.case{padding:clamp(1.2rem,4vw,2.1rem)}.case-bar{color:var(--accent);font-size:.87rem;font-weight:bold}.case-bar button{border:1px solid var(--line);border-radius:4px;padding:.35rem .65rem}.case h2{font:700 clamp(1.6rem,4vw,2.15rem)/1.3 var(--serif);margin:1.2rem 0 .4rem}.case-sub{font-weight:650}.case-meta{flex-wrap:wrap;font-size:.87rem;gap:.4rem 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}.case-lead{font-size:1.05rem;margin:1rem 0}.case-list{padding-left:1.2rem}.case-list li{margin:.55rem 0}.case .button{margin-top:1rem}.full-poster,.case video{border-radius:6px;width:100%}.case figure{margin:1rem 0}figcaption{margin-top:.4rem;font-size:.85rem}
-.penguin{background:#dfeacf;color:#2e4c3c}.call-wave{height:68px;display:flex;align-items:center;justify-content:space-between;gap:3px;max-width:96%;margin:.4rem 0}.call-wave i{width:4px;flex:1;max-width:6px;background:#557c60;border-radius:4px}.case-numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:1.15rem 0 1.5rem;padding:1rem 0;border-block:1px solid var(--line)}.case-numbers div{display:flex;flex-direction:column-reverse;justify-content:end;padding:0 .7rem}.case-numbers div+div{border-left:1px solid var(--line)}.case-numbers dd{font-size:clamp(1.2rem,3vw,1.75rem);line-height:1.4;font-weight:650;letter-spacing:-.04em;color:var(--accent)}.case-numbers dt{font-size:.81rem;color:var(--muted)}.case-heading{font-size:1.02rem}.case-list{margin-top:.5rem}.case-bar{position:sticky;top:0;background:var(--surface);z-index:1;padding:.5rem 0}.case-bar button{background:var(--surface)}
+.hybrid{background-color:#ede4cf;color:#453c2e;background-image:linear-gradient(#b0a28533 1px,transparent 1px),linear-gradient(90deg,#b0a28533 1px,transparent 1px);background-size:18px 18px}
+.patent-title{display:block;margin:.5rem 0 .3rem;font:600 clamp(1.75rem,2.8vw,2.45rem)/1.3 var(--serif);letter-spacing:.06em}
+.case-numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:1.15rem 0 1.5rem;padding:1rem 0;border-block:1px solid var(--line)}.case-numbers div{display:flex;flex-direction:column-reverse;justify-content:end;padding:0 .7rem}.case-numbers div+div{border-left:1px solid var(--line)}.case-numbers dd{font-size:clamp(1.2rem,3vw,1.75rem);line-height:1.4;font-weight:650;letter-spacing:-.04em;color:var(--accent)}.case-numbers dt{font-size:.81rem;color:var(--muted)}.case-heading{font-size:1.02rem}.case-list{margin-top:.5rem}.case-bar{position:sticky;top:0;background:var(--surface);z-index:1;padding:.5rem 0}.case-bar button{background:var(--surface)}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:case-in .24s cubic-bezier(.2,.75,.2,1)}dialog[open]::backdrop{animation:veil-in .18s ease-out}.archive-card:focus-within .plus,.archive-card:hover .plus{transform:rotate(90deg)}.plus{transition:transform .2s}.honours[open] .achievement-list{animation:case-in .18s ease-out}}
 @media(max-width:520px){dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border-radius:18px 18px 0 0}.case{padding:1rem 1.2rem 2rem}.case-bar{padding-top:.7rem}.case-numbers div{padding:0 .45rem}}
 
@@ -36,7 +31,7 @@ dialog{max-width:calc(100% - 1.4rem);width:700px;max-height:88dvh;border:1px sol
   .case-lead,.case-list,figcaption{line-height:1.8}
   figure{margin:1rem 0} .case-numbers{margin-inline:0} .case-numbers dd{margin-inline:0}
   @media(max-width:900px){.project-layout{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:650px){.project-layout,.game-feature{grid-template-columns:1fr}.game-feature div{padding:1rem}.card-art{height:145px}}
+  @media(max-width:650px){.project-layout{grid-template-columns:1fr}.card-art{height:145px}}
 }
 
 @keyframes case-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes veil-in{from{opacity:0}to{opacity:1}}
