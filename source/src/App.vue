@@ -164,28 +164,10 @@ onUnmounted(() => {
     <div class="bg-scale"></div>
   </div>
 
-  <!-- 运行状态走带：像设备的运行指示条，纯装饰、不可交互 -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-inner">
-      <span><b>SYSTEM</b> ONLINE</span>
-      <span>UNIT <b>{{ profile.nameEn }}</b></span>
-      <span>MODE <b>IELM / INDUSTRIAL SYSTEMS</b></span>
-      <span>BASE <i>{{ profile.location }}</i></span>
-      <span>STATUS <b>OPEN TO OPPORTUNITIES</b></span>
-      <span>DISCIPLINE <b>OR · MANUFACTURING · DATA</b></span>
-      <span><b>SYSTEM</b> ONLINE</span>
-      <span>UNIT <b>{{ profile.nameEn }}</b></span>
-      <span>MODE <b>IELM / INDUSTRIAL SYSTEMS</b></span>
-      <span>BASE <i>{{ profile.location }}</i></span>
-      <span>STATUS <b>OPEN TO OPPORTUNITIES</b></span>
-      <span>DISCIPLINE <b>OR · MANUFACTURING · DATA</b></span>
-    </div>
-  </div>
-
   <header class="site-header">
     <a href="#top" class="brand" aria-label="回到首页">
       <span class="brand-mark">S</span>
-      <span>孙士博 · {{ profile.nameEn }}<small>INDUSTRIAL SYSTEMS</small></span>
+      <span>孙士博 <small>{{ profile.nameEn }}</small></span>
     </a>
     <button class="menu-toggle" :aria-expanded="menuOpen" aria-label="切换导航菜单" @click="menuOpen = !menuOpen"><span></span><span></span></button>
     <nav class="site-nav" :class="{ open: menuOpen }" aria-label="页面导航">
@@ -268,22 +250,22 @@ onUnmounted(() => {
 
     <template v-for="section in enabledSections" :key="section.key">
       <section v-if="section.key === 'projects'" id="projects" tabindex="-1" class="content-section projects-section">
-        <SectionHeading eyebrow="PROJECT ARCHIVE" title="项目作品" />
+        <SectionHeading eyebrow="Project archive" title="项目作品" />
         <ProjectArchive />
       </section>
 
       <section v-else-if="section.key === 'experience'" id="experience" class="content-section experience-section">
-        <SectionHeading eyebrow="EXPERIENCE" title="教育与工作" />
+        <SectionHeading eyebrow="Experience" title="教育与工作" />
         <Timeline :items="timeline" />
       </section>
 
       <section v-else-if="section.key === 'skills'" id="skills" class="content-section">
-        <SectionHeading eyebrow="METHODS & TOOLS" title="方法与工具" />
+        <SectionHeading eyebrow="Methods & tools" title="方法与工具" />
         <SkillsGrid :groups="skillGroups" />
       </section>
 
       <section v-else-if="section.key === 'achievements'" id="achievements" class="content-section">
-        <SectionHeading eyebrow="RECOGNITION" title="荣誉与资质" />
+        <SectionHeading eyebrow="Recognition" title="荣誉与资质" />
         <AchievementList :items="achievements" />
       </section>
 
@@ -297,7 +279,6 @@ onUnmounted(() => {
   </main>
   <footer>
     <span>{{ footerText }}</span>
-    <span class="footer-meta">DRAWN BY {{ profile.nameEn }} · SHEET 01/01 · REV 1.0</span>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">返回顶部 ↑</a>
   </footer>
 </template>

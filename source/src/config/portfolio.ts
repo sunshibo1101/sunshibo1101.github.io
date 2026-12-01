@@ -8,23 +8,9 @@ export const profile = {
 }
 export const trafficStanding = '约前 22%'
 const orbitalResult = '团队获 A+'
+const apmcmStatus = '成绩暂未公布'
 const researchFocus = '大模型在需求预测与补货中的应用'
 export const projects: Project[] = [
-  {
-    id: 'traffic', title: 'TrafficFlowBench', subtitle: 'Kaggle · 交通状态重建与需求估计', category: '数据建模', role: '队长 · 持续拥堵预测', date: '2026.09 — 2026.11',
-    description: `团队在 Kaggle 最终榜位列${trafficStanding}。我负责持续拥堵预测，结合车速、流量和相邻路段信息预测未来 30 分钟的拥堵情况。`,
-    highlights: ['赛题提供 10 个方向性高速公路走廊、11 个月的仿真数据，任务覆盖交通状态补全和需求估计。','我负责持续拥堵预测建模与算法优化，借助 AI 编程工具调整模型，仅在判断较明确时修正原有预测。','团队在 2026 IEEE Big Data Cup 的 TrafficFlowBench 最终榜排名前 22%。'], tags: ['时序预测', '仿真数据', '模型验证'], link: {label:'查看 Kaggle 赛事榜单',url:'https://www.kaggle.com/competitions/2026-ieee-big-data-traffic-flow-bench/leaderboard'},
-  },
-  {
-    id: 'tutor', title: 'Course Tutor', subtitle: '可溯源的 AI 课程学习系统', category: 'AI 应用', role: '独立开发', date: '2026.09 起',
-    description: '把课程 PDF 和课件变成可检索的本地学习工作台。学生可以从讲解跳回原页，逐项核对引用与计算。',
-    highlights: ['我从同学查找课件依据的需求出发，完成需求定义、技术选型与系统实现，并用 AI 编程工具辅助开发。','用 Python 固定导入、检索和审校流程，让语言模型处理讲解与翻译，程序负责检查引用页与算术。','项目已开源，经多位同学试用并持续迭代。'], tags: ['Python', '证据检索', '本地应用'], link: { label: '查看源代码', url: 'https://github.com/sunshibo1101/course-tutor' },
-  },
-  {
-    id:'hybrid',title:'实时混合模拟的误差补偿',subtitle:'东南大学本科科研',category:'工程研究',role:'研究参与者 · 共同发明人',date:'2019.09 — 2021.09',
-    description:'研究作动器时滞与幅值不确定性，通过实验优化补偿参数，并用传递函数分析系统的动态特性。',
-    highlights:['参与实验设计、数据分析、参数优化与补偿方法验证。','参与发明专利《一种基于频域评价指标的实时混合模拟自适应拟补偿方法》，授权号 ZL 2020 1 0333037.1。'],tags:['实验设计','传递函数','发明专利'],
-  },
   {
     id: 'orbital', title: '月明泉 · 轨道归航', subtitle: '香港大学数字孪生课程团队游戏', category: '数字孪生与工程',
     role: '队长 · 场景搭建、玩法整合与终战设计', date: '2026.11',
@@ -36,6 +22,31 @@ export const projects: Project[] = [
       '现场展示：任课老师肯定了游戏的完成度，并就终战中大量粒子特效同时出现时的运行流畅性提问。',
     ],
     tags: ['团结引擎', '关卡设计', '游戏开发'],
+  },
+  {
+    id: 'traffic', title: 'TrafficFlowBench', subtitle: 'Kaggle · 交通状态重建与需求估计', category: '数据建模', role: '队长 · 持续拥堵预测', date: '2026.09 — 2026.11',
+    description: `团队在 Kaggle 最终榜位列${trafficStanding}。我负责持续拥堵预测，结合车速、流量和相邻路段信息预测未来 30 分钟的拥堵情况。`,
+    highlights: ['赛题提供 10 个方向性高速公路走廊、11 个月的仿真数据，任务覆盖交通状态补全和需求估计。','我负责持续拥堵预测建模与算法优化，借助 AI 编程工具调整模型，仅在判断较明确时修正原有预测。','团队在 2026 IEEE Big Data Cup 的 TrafficFlowBench 最终榜排名前 22%。'], tags: ['时序预测', '仿真数据', '模型验证'], link: {label:'查看 Kaggle 赛事榜单',url:'https://www.kaggle.com/competitions/2026-ieee-big-data-traffic-flow-bench/leaderboard'},
+  },
+  {
+    id: 'tutor', title: 'Course Tutor', subtitle: '可溯源的 AI 课程学习系统', category: 'AI 应用', role: '独立开发', date: '2026.09 起',
+    description: '把课程 PDF 和课件变成可检索的本地学习工作台。学生可以从讲解跳回原页，逐项核对引用与计算。',
+    highlights: ['我从同学查找课件依据的需求出发，完成需求定义、技术选型与系统实现，并用 AI 编程工具辅助开发。','用 Python 固定导入、检索和审校流程，让语言模型处理讲解与翻译，程序负责检查引用页与算术。','项目已开源，经多位同学试用并持续迭代。'], tags: ['Python', '证据检索', '本地应用'], link: { label: '查看源代码', url: 'https://github.com/sunshibo1101/course-tutor' },
+  },
+  {
+    id: 'penguin', title: '亚太数学建模竞赛', subtitle: 'C 题 · 非洲企鹅的叫声能传多远？',
+    category: '数据建模', role: '团队参赛', date: '2026.11',
+    description: `近期与队友参加 2026 年亚太地区大学生数学建模竞赛，研究海上噪声如何影响非洲企鹅的叫声传播与群体反应。${apmcmStatus}。`,
+    highlights: [
+      '结合自然录音、声音传播实验和海上回放数据，比较三类叫声在不同距离下保留了哪些声学特征。',
+      '用配对回放实验分析企鹅群的行为反应，比较噪声和距离变化对反应概率的影响，完成英文竞赛论文。',
+    ],
+    tags: ['声学建模', '配对实验', '敏感性分析'],
+  },
+  {
+    id:'hybrid',title:'实时混合模拟的误差补偿',subtitle:'东南大学本科科研',category:'工程研究',role:'研究参与者 · 共同发明人',date:'2019.09 — 2021.09',
+    description:'研究作动器时滞与幅值不确定性，通过实验优化补偿参数，并用传递函数分析系统的动态特性。',
+    highlights:['参与实验设计、数据分析、参数优化与补偿方法验证。','参与发明专利《一种基于频域评价指标的实时混合模拟自适应拟补偿方法》，授权号 ZL 2020 1 0333037.1。'],tags:['实验设计','传递函数','发明专利'],
   },
 ]
 export const timeline: TimelineItem[] = [
@@ -86,6 +97,7 @@ export const sections: {key:string;label:string;enabled:boolean}[] = [
 ]
 
 export const featuredLinks = [
+  { id: 'penguin', label: '亚太数学建模竞赛', note: apmcmStatus },
   { id: 'traffic', label: 'Kaggle 交通预测', note: '排名前 22%' },
   { id: 'tutor', label: 'Course Tutor', note: '独立开发 · 开源' },
   { id: 'orbital', label: '月明泉 · 轨道归航', note: `队长 · ${orbitalResult}` },

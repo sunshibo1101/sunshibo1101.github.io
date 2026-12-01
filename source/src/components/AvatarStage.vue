@@ -203,8 +203,6 @@ onUnmounted(() => {
       <span class="avatar-wave" aria-hidden="true"></span>
       <span class="avatar-wave wave-2" aria-hidden="true"></span>
 
-      <!-- 底部标注 -->
-      <span class="avatar-tag" aria-hidden="true">UNIT / SHIBO · READY</span>
     </div>
   </div>
 </template>
