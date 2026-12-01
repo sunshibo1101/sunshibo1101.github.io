@@ -4,7 +4,7 @@ export const profile = {
   resumeUrl:import.meta.env.BASE_URL + 'resume.html', location:'香港 / 深圳',
   name: '孙士博', nameEn: 'Sun Shibo', email: 'sunshibo1456@163.com',
   github: 'https://github.com/sunshibo1101', availability: '深圳实习 · 2026 年 12 月 23 日可到岗',
-  intro: '香港大学工业工程与物流管理硕士在读，有近四年工程交付经验。',
+  intro: '东南大学土木工程本科毕业后，我在设计院做了近四年结构设计，用建模计算比较方案、验证结果。目前在港大攻读工业工程与物流管理硕士，独立开发了 AI 课程学习系统，也带队参加了 Kaggle 交通预测竞赛。',
 }
 export const trafficStanding = '约前 22%'
 const orbitalResult = '团队获 A+'
