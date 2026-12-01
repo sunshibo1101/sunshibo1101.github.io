@@ -4,7 +4,10 @@ export const profile = {
   resumeUrl:import.meta.env.BASE_URL + 'resume.html', location:'香港 / 深圳',
   name: '孙士博', nameEn: 'Sun Shibo', email: 'sunshibo1456@163.com',
   github: 'https://github.com/sunshibo1101', availability: '深圳实习 · 2026 年 12 月 23 日可到岗',
-  intro: '东南大学土木工程本科毕业后，我在设计院做了近四年结构设计，用建模计算比较方案、验证结果。目前在港大攻读工业工程与物流管理硕士，独立开发了 AI 课程学习系统，也带队参加了 Kaggle 交通预测竞赛。',
+  intro: [
+    '东南大学土木工程本科毕业后，我在设计院做了近四年结构设计，负责方案比选、建模验算和施工图设计。在未来城项目中，我与建筑等专业的同事协作，从设计一路跟进到竣工验收。',
+    '目前在香港大学攻读工业工程与物流管理硕士，学习运筹学、高级计算方法、高级数字孪生技术和供应链管理。我对 AI 如何辅助决策感兴趣，研究方向是大模型在需求预测与补货决策中的应用。在学习之余，我独立开发了 AI 课程学习系统 Course Tutor，也带队参加了 Kaggle 交通预测竞赛。',
+  ],
 }
 export const trafficStanding = '约前 22%'
 const orbitalResult = '团队获 A+'

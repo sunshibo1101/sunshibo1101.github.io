@@ -230,7 +230,7 @@ onUnmounted(() => {
       <div id="about" class="hero-content" data-reveal>
         <p class="eyebrow"><span class="degree-name">Industrial Engineering and Logistics Management</span></p>
         <h1>{{ profile.name }}</h1>
-        <p class="hero-intro">{{ profile.intro }}</p>
+        <p v-for="paragraph in profile.intro" :key="paragraph" class="hero-intro">{{ paragraph }}</p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">浏览项目作品</a>
           <a class="button secondary" :href="profile.resumeUrl">网页版简历</a>
