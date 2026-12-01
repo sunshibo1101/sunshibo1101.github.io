@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '../types/portfolio'
+import { trafficStanding } from '../config/portfolio'
 defineProps<{ project: Project; featured?: boolean }>()
 </script>
 <template>
@@ -7,7 +8,7 @@ defineProps<{ project: Project; featured?: boolean }>()
     <a :href="'#work-' + project.id" :aria-label="'查看项目：' + project.title">
       <div v-if="featured" :class="['card-art', project.id]" aria-hidden="true">
         <template v-if="project.id === 'traffic'">
-          <small>KAGGLE / IEEE BIG DATA CUP</small><div class="rank">178<span>名</span></div><span class="art-note">团队最终排名 · 约前 22%</span>
+          <small>KAGGLE / IEEE BIG DATA CUP</small><div class="rank rank-percent">{{ trafficStanding }}</div><span class="art-note">团队最终排名</span>
           <div class="road"><i></i><i></i><i></i><i></i></div>
         </template>
         <template v-else-if="project.id === 'tutor'">
