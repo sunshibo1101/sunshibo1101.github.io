@@ -82,7 +82,7 @@ onUnmounted(()=>{
       <img class="hku-mark" :class="{visible:places[chapter].id==='hku-campus'}" :aria-hidden="places[chapter].id!=='hku-campus'" :src="base+'media/hku-logo.svg'" alt="香港大學 The University of Hong Kong" width="560" height="108">
       <div class="wrap intro" id="about">
         <div class="bio">
-          <p class="available"><i></i><span>深圳 · 供应链与物流实习</span><span>{{ profile.availability.split(' · ')[1] }}</span></p>
+          <p class="available"><i></i><span>2027 届硕士</span><span>正在寻找实习和全职机会</span></p>
           <h1 id="name">{{ profile.name }}<Signature/></h1>
           <div class="chapter" aria-live="polite" aria-atomic="true"><div :key="chapter">
             <h2>{{ places[chapter].role }}</h2>
@@ -143,7 +143,9 @@ onUnmounted(()=>{
     <section id="contact">
       <div class="wrap">
         <h2>联系我</h2>
-        <p>我正在寻找深圳的供应链与物流实习机会，尤其关注需求预测、库存管理、补货计划和物流运营分析。</p>
+        <p>我关注智能制造、工业数字化、运筹优化、物流与供应链管理。</p>
+        <p>我希望结合近四年的工程经验和<span>数据建模能力</span>，帮助团队优化<span>生产排程</span>、<span>库存分配</span>和<span>运输调度</span>。</p>
+        <p>欢迎来信聊聊<span>你们的项目，</span><span>或是合适的工作机会。</span></p>
         <div class="contactline"><a class="email" :href="'mailto:'+profile.email">{{profile.email}}</a>
           <button class="iconbtn" aria-label="复制邮箱" title="复制邮箱" @click="copy"><Icon :name="copied?'check':'copy'"/></button>
           <span class="copymsg" role="status">{{copied}}</span>
