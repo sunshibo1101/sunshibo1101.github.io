@@ -11,7 +11,7 @@ const nav=[['top','首页'],['projects','项目作品'],['experience','个人经
 const places=[
   { id:'nanjing', city:'南京', role:'东南大学 · 土木工程学士', story:'本科期间，我连续三年参加结构竞赛，也走进实验室，和团队一起研究实时混合模拟中的误差补偿。' },
   { id:'chengdu', city:'成都', role:'成都市建筑设计研究院 · 结构设计师', story:'近四年里，我做过方案比选、建模验算和施工图设计。在未来城项目，我和建筑等专业的同事一起，从设计跟进到竣工验收。' },
-  { id:'hongkong', city:'香港', role:'香港大学 · 工业工程与物流管理硕士在读', story:'我在设计院做了近四年结构设计，现在研究怎样用大模型预测需求、辅助补货，也在开发开源学习工具 Course Tutor。' },
+  { id:'hku-campus', city:'香港', role:'香港大学 · 工业工程与物流管理硕士在读', story:'我在设计院做了近四年结构设计，现在研究怎样用大模型预测需求、辅助补货，也在开发开源学习工具 Course Tutor。' },
 ]
 const chapter=ref(2)
 const open=ref(false)
@@ -79,9 +79,10 @@ onUnmounted(()=>{
         <img v-for="(place,i) in places" :key="place.id" :src="base+'media/'+place.id+'.webp'" :fetchpriority="i===2?'high':'low'" :class="{current:i===chapter}" alt="">
         <div class="glints"><i v-for="i in 18" :key="i" :style="{left:(53+(i*41.648)%46)+'%',top:(5+(i*27.2)%34)+'%',animationDelay:(-i*.71)+'s'}"></i></div>
       </div>
+      <img class="hku-mark" :class="{visible:places[chapter].id==='hku-campus'}" :aria-hidden="places[chapter].id!=='hku-campus'" :src="base+'media/hku-logo.svg'" alt="香港大學 The University of Hong Kong" width="560" height="108">
       <div class="wrap intro" id="about">
         <div class="bio">
-          <p class="available"><i></i>{{ profile.availability }}</p>
+          <p class="available"><i></i><span>深圳 · 供应链与物流实习</span><span>{{ profile.availability.split(' · ')[1] }}</span></p>
           <h1 id="name">{{ profile.name }}<Signature/></h1>
           <div class="chapter" aria-live="polite" aria-atomic="true"><div :key="chapter">
             <h2>{{ places[chapter].role }}</h2>
@@ -142,7 +143,7 @@ onUnmounted(()=>{
     <section id="contact">
       <div class="wrap">
         <h2>联系我</h2>
-        <p>欢迎交流智能制造、工业数字化、运筹优化与数据驱动运营相关机会。</p>
+        <p>我正在寻找深圳的供应链与物流实习机会，尤其关注需求预测、库存管理、补货计划和物流运营分析。</p>
         <div class="contactline"><a class="email" :href="'mailto:'+profile.email">{{profile.email}}</a>
           <button class="iconbtn" aria-label="复制邮箱" title="复制邮箱" @click="copy"><Icon :name="copied?'check':'copy'"/></button>
           <span class="copymsg" role="status">{{copied}}</span>
