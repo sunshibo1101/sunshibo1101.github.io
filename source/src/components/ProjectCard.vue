@@ -1,35 +1,24 @@
 <script setup lang="ts">
 import type { Project } from '../types/portfolio'
-import { trafficStanding } from '../config/portfolio'
-defineProps<{ project: Project; featured?: boolean }>()
+import Icon from './Icon.vue'
+defineProps<{project:Project}>()
+const base=import.meta.env.BASE_URL
+const cards:Record<string,[string,string,string]>={
+ orbital:['数字孪生','队长，团队获 A+','从港大月明泉出发，完成一次太空救援。'],
+ traffic:['数据建模','团队第 178 名，约前 22%','结合车速与流量，预测未来半小时的持续拥堵。'],
+ tutor:['AI 应用','独立开发 · 开源','从 AI 讲解跳回课件原页，核对引用和计算。'],
+ penguin:['数据建模','团队参赛','海上噪声如何影响非洲企鹅叫声的传播距离？'],
+ hybrid:['工程研究','发明专利 · 共同发明人','测量并补偿作动器的时滞和幅值误差。']
+}
 </script>
 <template>
-  <article :class="['archive-card', { featured }]">
-    <a :href="'#work-' + project.id" :aria-label="'查看项目：' + project.title">
-      <div v-if="featured" :class="['card-art', project.id]" aria-hidden="true">
-        <template v-if="project.id === 'traffic'">
-          <small>KAGGLE / IEEE BIG DATA CUP</small><div class="rank rank-percent">{{ trafficStanding }}</div><span class="art-note">团队最终排名</span>
-          <div class="road"><i></i><i></i><i></i><i></i></div>
-        </template>
-        <template v-else-if="project.id === 'tutor'">
-          <div class="doc-sheet back"></div><div class="doc-sheet"><b>Course Tutor</b><em></em><em></em><strong>查看引用原页</strong><em></em></div>
-          <small class="art-foot">PDF / AI 学习工作台</small>
-        </template>
-        <template v-else-if="project.id === 'penguin'">
-          <small>2026 APMCM · PROBLEM C</small><div class="call-wave" aria-hidden="true"><i v-for="(n,i) in [8,15,9,26,39,21,48,74,42,64,86,48,70,50,26,37,54,26,42,68,45,21,35,17,10,18,8]" :key="i" :style="{height:n+'%'}"></i></div><span class="art-note">声学传播与行为响应</span>
-        </template>
-        <template v-else-if="project.id === 'hybrid'">
-          <small>实时混合模拟 · 误差补偿</small>
-          <strong class="patent-title">发明专利</strong>
-          <span class="art-note">ZL 2020 1 0333037.1</span>
-        </template>
-      </div>
-      <div class="project-copy">
-        <div class="project-meta"><span>{{ project.category }}</span><span>{{ project.date }}</span></div>
-        <h3>{{ project.title }}</h3><p class="subtitle">{{ project.subtitle }}</p>
-        <p v-if="featured" class="description">{{ project.description }}</p>
-        <div class="project-end"><span>{{ project.role }}</span><span class="plus" aria-hidden="true">＋</span></div>
-      </div>
-    </a>
-  </article>
+  <a :data-art="project.id" :href="'#work-'+project.id" class="project" aria-haspopup="dialog">
+    <div class="cover">
+      <img :src="base+'media/'+(project.id==='orbital'?'orbital-cover':project.id)+'.webp'" :alt="project.id==='orbital'?'月明泉游戏海报':project.title+' 主题示意图'" loading="lazy">
+      <span class="film" v-if="project.id==='orbital'"><Icon name="play"/>实机演示</span>
+    </div>
+    <div class="card-title"><h3>{{project.title}}</h3><Icon name="plus"/></div>
+    <p class="card-info">{{cards[project.id][0]}}<i></i>{{cards[project.id][1]}}</p>
+    <p class="line">{{cards[project.id][2]}}</p>
+  </a>
 </template>

@@ -1,85 +1,26 @@
-/* ============================================================
-   设计令牌 · 机械电子视觉体系
-   ------------------------------------------------------------
-   视觉隐喻：CAD 工作台、机械零件、蓝图标注
-   字体策略：正文/标题回归 Manrope + Inter（清晰易读），
-             等宽字体仅保留给极少量技术标注（图号、编号、状态）
-   ============================================================ */
-
-:root {
-  /* ---------- 层 ---------- */
-  --bg: #0a0e14;              /* 主背景：铸铁黑 */
-  --bg-deep: #060910;
-  --surface: #11171f;
-  --surface-alt: #161d28;
-  --surface-raise: #1b2330;
-
-  /* ---------- 文字 ---------- */
-  --text: #e8eef7;
-  --text-dim: #b3c0d2;
-  --muted: #7d8ca3;           /* 提亮过：原 #6d7d94 在深底上偏灰 */
-  --faint: #4e5c73;
-
-  /* ---------- 线 ---------- */
-  --line: #202a37;
-  --line-strong: #2e3c50;
-  --line-grid: rgba(94, 234, 212, 0.05);
-  --line-grid-major: rgba(94, 234, 212, 0.085);
-
-  /* ---------- 强调色 ---------- */
-  --aqua: #5eead4;
-  --aqua-dim: #2f9d90;
-  --blue: #5aa6ff;
-  --blue-dim: #2a6bb0;
-  --amber: #ffb347;
-  --amber-dim: #a86f22;
-
-  /* ---------- 效果 ---------- */
-  --glow-aqua: 0 0 22px rgba(94, 234, 212, 0.14);
-  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 48px rgba(0, 0, 0, 0.5);
-  --shadow-panel: 0 14px 38px rgba(0, 0, 0, 0.42);
-  --radius: 3px;
-  --radius-lg: 5px;
-
-  /* ---------- 字体 ---------- */
-  /* 正文与标题：回归清晰路线 */
-  --font-sans: Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
-  --font-display: Manrope, Inter, "Microsoft YaHei", sans-serif;
-  /* 等宽仅用于技术标注：图号 / 分节号 / 状态字。绝不用于正文 */
-  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
-
-  --header-h: 68px;
-  --frame-inset: 14px;
-}
-
-/* ============================================================
-   浅色主题 · 白图纸
-   ============================================================ */
-:root[data-theme='light'] {
-  --bg: #eff2f6;
-  --bg-deep: #e5eaf1;
-  --surface: #ffffff;
-  --surface-alt: #f5f8fb;
-  --surface-raise: #ffffff;
-
-  --text: #0d1725;
-  --text-dim: #33425a;
-  --muted: #5d6d85;
-  --faint: #93a2b6;
-
-  --line: #ccd6e2;
-  --line-strong: #a9b9cd;
-  --line-grid: rgba(13, 100, 140, 0.065);
-  --line-grid-major: rgba(13, 100, 140, 0.12);
-
-  --aqua: #067c70;
-  --aqua-dim: #4aa79c;
-  --blue: #1560c4;
-  --blue-dim: #6b9fdd;
-  --amber: #b45309;
-  --amber-dim: #d98836;
-
-  --glow-aqua: 0 0 20px rgba(6, 124, 112, 0.1);
-  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 14px 34px rgba(13, 36, 62, 0.1);
-  --shadow-panel: 0 10px 28px rgba(13, 36, 62, 0.08);
-}
+:root{color-scheme:dark;--bg:#080f1d;--nav:#070f1df2;--surface:#0e1929;--fg:#f2f6fc;--muted:#aebcce;--soft:#cfd8e4;--line:#8798b63d;--accent:#71d7f6;--tint:#63cbff18;--hero:#f6faff;--head:76px;--gut:7.25vw;--max:1250px;--radius:14px;--sans:"Segoe UI",Arial,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif}
+[data-theme=light]{color-scheme:light;--bg:#f8fafc;--nav:#fffffff5;--surface:#eef3f9;--fg:#0d1b30;--muted:#485b72;--soft:#30445d;--line:#7a8ea24a;--accent:#006697;--tint:#1684bc12}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,h3,ul,ol,p,figure,dd,dl{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{background:var(--bg);color:var(--fg);font:1rem/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;color:inherit;border:none;padding:0;background:none}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{transition:color .2s,background-color .2s,border-color .2s,box-shadow .25s,transform .25s}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+[tabindex="-1"]:focus{outline:0}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+svg,img,video{display:block;max-width:100%}
+.icon{width:1.32em;height:1.32em;flex:none}
+::selection{background:#8addf9;color:#082039}
+.wrap{width:min(calc(100% - 2 * var(--gut)),var(--max));margin-inline:auto}
+.block{padding-block:clamp(4rem,6.2vw,6.4rem)}
+h2{font-size:clamp(1.9rem,2.65vw,2.65rem);font-weight:700;line-height:1.32;letter-spacing:.018em}
+h3{font-size:1.25rem;line-height:1.48}
+.skip{position:fixed;top:-100px;left:20px;background:var(--fg);color:var(--bg);padding:12px;z-index:99}
+.skip:focus{top:10px}
+@media(max-width:1150px){:root{--gut:5.35vw;--head:70px}}
+@media(max-width:760px){:root{--gut:5.2vw;--head:62px}.block{padding-block:3rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
